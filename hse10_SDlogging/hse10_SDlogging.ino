@@ -4,12 +4,33 @@
 #include <SD.h>
 // библиотека для работы с датчиками DHT11, DHT21, DHT22
 #include <TroykaDHT.h>
+// библиотека для работы I²C
+#include <Wire.h>
+// библиотека для работы с часами реального времени
+#include "TroykaRTC.h"
 // создаём объект класса DHT
 // передаём номер пина к которому подключён датчик и тип датчика
 // типы сенсоров: DHT11, DHT21, DHT22
 DHT dht(4, DHT11);
 // даём разумное имя для CS пина microSD-карты
 #define SD_CS_PIN  8
+
+// размер массива для времени
+#define LEN_TIME 12
+// размер массива для даты
+#define LEN_DATE 12
+// размер массива для дня недели
+#define LEN_DOW 12
+ 
+// создаём объект для работы с часами реального времени
+RTC clock;
+ 
+// массив для хранения текущего времени
+char time[LEN_TIME];
+// массив для хранения текущей даты
+char date[LEN_DATE];
+// массив для хранения текущего дня недели
+char weekDay[LEN_DOW];
 
 // создаем пустую строку для данных
 String dataString = "";
@@ -18,6 +39,10 @@ void setup() {
   // открываем последовательный порт для мониторинга действий в программе
   Serial.begin(9600);
   dht.begin();
+  // инициализация часов
+  clock.begin();
+  // метод установки времени и даты автоматически при компиляции
+//  clock.set(__TIMESTAMP__);
   // выводим сообщение в Serial-порт о поиске карты памяти
   Serial.println("Initializing SD card...");
   // если microSD-карта не была обнаружена
@@ -32,6 +57,10 @@ void setup() {
 }
 
 void loop() {
+  // запрашиваем данные с часов
+  clock.read();
+  // сохраняем текущее время, дату и день недели в переменные
+  clock.getTimeStamp(time, date, weekDay);
   // переменная состояния датчика
   int check;
   // переменная показания температуры
@@ -50,6 +79,10 @@ void loop() {
       temperature = dht.getTemperatureC();
       humidity = dht.getHumidity();
       // формируем строку с результатами показаний датчика
+      dataString += String(date);
+      dataString += "\t";
+      dataString += String(time);
+      dataString += "\t";   
       dataString += "Temperature = ";
       dataString += String(temperature);
       dataString += "C \t";
@@ -76,7 +109,7 @@ void loop() {
       break;
   }
   // ждём 1 секунду
-  delay(1000);
+  delay(1000); 
 }
  
 void saveSD()

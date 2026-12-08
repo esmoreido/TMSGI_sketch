@@ -23,13 +23,13 @@ void loop()
       // выводим показания влажности и температуры
       Serial.print("Temperature = ");
       Serial.print(dht.getTemperatureC());
-      Serial.println(" C \t");
-      Serial.print("Temperature = ");
-      Serial.print(dht.getTemperatureK());
-      Serial.println(" K \t");
-      Serial.print("Temperature = ");
-      Serial.print(dht.getTemperatureF());
-      Serial.println(" F \t");
+      Serial.print(" C \t");
+      // Serial.print("Temperature = ");
+      // Serial.print(dht.getTemperatureK());
+      // Serial.println(" K \t");
+      // Serial.print("Temperature = ");
+      // Serial.print(dht.getTemperatureF());
+      // Serial.println(" F \t");
       Serial.print("Humidity = ");
       Serial.print(dht.getHumidity());
       Serial.println(" %");
@@ -49,5 +49,5 @@ void loop()
   }
  
   // ждём две секунды
-  delay(2000);
+  delay(1000);
 }

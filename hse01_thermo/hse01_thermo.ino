@@ -18,11 +18,11 @@ void loop()
   // вывод показателей аналогового термометра в градусах Цельсия
   Serial.print("Temperature is ");
   Serial.print(thermometer.getTemperatureC());
-  Serial.println(" C");
+  Serial.print(" C");
   // вывод показателей аналогового термометра в градусах Кельвина
   Serial.print("Temperature is ");
   Serial.print(thermometer.getTemperatureK());
-  Serial.println(" K");
+  Serial.print(" K ");
   // вывод показателей аналогового термометра в градусах Фаренгейта
   Serial.print("Temperature is ");
   Serial.print(thermometer.getTemperatureF());

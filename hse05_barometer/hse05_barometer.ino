@@ -21,7 +21,7 @@ void loop() {
     // Создаём переменную для значения атмосферного давления в мм рт.ст.
     float pressureMillimetersHg = barometer.readPressureMillimetersHg();
     // Создаём переменную для значения высоты над уровнем море
-    float altitude = barometer.readAltitude();
+    int altitude = barometer.readAltitude();
     // Создаём переменную для значения температуры окружающей среды
     float temperature = barometer.readTemperatureC();
  

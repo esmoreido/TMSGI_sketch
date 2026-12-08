@@ -1,15 +1,15 @@
 #include <ESP8266WiFi.h>                                     // Подключаем библиотеку ESP8266WiFi
 #include <TroykaThermometer.h>
 
-char ssid[]     = "";               // Укажите здесь в кавычках название вашей точки доступа
+char ssid[]     = "hse.ru";               // Укажите здесь в кавычках название вашей точки доступа
 char password[] = "";            // Укажите здесь в кавычках пароль вашей точки доступа
 
 const char* host     = "dweet.io";                              // Адрес сервера на который будем отправлять данные
 
 TroykaThermometer thermometer(A7);                                      // Создаем объект датчика
 // адрес двита
-String thing = "";
-String content = "";
+String thing = "myTestTempDevice";
+String content = "tempData";
 void setup() {
   Serial.begin(9600);                                         // Инициализируем последовательный порт
   delay(10);

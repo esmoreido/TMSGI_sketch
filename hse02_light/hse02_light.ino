@@ -2,7 +2,7 @@
 #include <TroykaLight.h>
 // создаём объект для работы с датчиком освещённости
 // и передаём ему номер пина выходного сигнала
-TroykaLight sensorLight(A0);
+TroykaLight sensorLight(A1);
  
 void setup()
 {
